@@ -1,0 +1,5 @@
+{
+  "name": "MetaEye-Void (Needle Metacog)",
+  "description": "Cactus Needle Metacognition, 3,072-d tool embedder, and LiveVoice Sidecar API running on Node.js/Express.",
+  "requestFramePermissions": []
+}

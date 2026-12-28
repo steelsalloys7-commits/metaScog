@@ -1,0 +1,237 @@
+openapi: 3.1.0
+info:
+  title: Cactus Needle Metacognition & LiveVoice Sidecar API
+  version: 3.1.0
+  description: Deterministic offline-first contract for Needle 3 (CQ2 SAN) & Needle 2 (14MB Core).
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      summary: Liveness and QSS-U State B contract readiness probe
+      responses:
+        '200':
+          description: Service healthy and contracts verified
+  /metrics:
+    get:
+      operationId: exportMetrics
+      summary: Lock-free Prometheus metrics exposition
+      responses:
+        '200':
+          description: Prometheus text format metrics
+  /api/tools:
+    get:
+      operationId: listTools
+      summary: List registered Needle tool schemas and regex triggers
+      responses:
+        '200':
+          description: Registered tool metadata and embedding dimension
+  /api/embed:
+    post:
+      operationId: computeEmbedding
+      summary: Compute 3,072-dimensional on-device text embedding via Needle 3
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbedRequest'
+      responses:
+        '200':
+          description: 3072-d vector output
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmbedResponse'
+  /api/metacog/turn:
+    post:
+      operationId: executeMetacogTurn
+      summary: Execute grammar-constrained Needle tool call and update Channel 2 state
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MetacogTurnRequest'
+      responses:
+        '200':
+          description: Dual-channel Generative Passage output
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetacogTurnResponse'
+  /api/model/hotswap:
+    post:
+      operationId: hotSwapModel
+      summary: Hot-swap between Needle 3 Laddered SAN slices (2/4/8/16/20) and Needle 2 core
+      responses:
+        '200':
+          description: Updated generation and layer slice
+  /api/macros/verify:
+    post:
+      operationId: verifyShorthandMacro
+      summary: Score macro warrant and enforce Sovereign I confirmation gate
+      responses:
+        '200':
+          description: Warrant verification result
+  /api/sessions:
+    get:
+      operationId: listSessions
+      summary: List active in-memory engine sessions and audit log count
+      responses:
+        '200':
+          description: Active sessions summary
+  /api/sessions/{id}:
+    get:
+      operationId: getSession
+      summary: Retrieve Channel 2 scratchpad state for a session
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Session Channel 2 state
+        '404':
+          description: Session not found
+  /api/voice/vad:
+    post:
+      operationId: evaluateVoiceVad
+      summary: Evaluate precision-aware VAD state over PCM frames
+      responses:
+        '200':
+          description: VAD state and hesitation pause hold counters
+  /api/voice/utterance:
+    post:
+      operationId: processVoiceUtterance
+      summary: Apply phonetic STT repair and run completed voice utterance turn
+      responses:
+        '200':
+          description: Repaired transcript and dual-channel output
+  /api/auth/authenticate:
+    post:
+      operationId: authenticateToken
+      summary: Issue scoped PASETOv4-format access and refresh token pair
+      responses:
+        '200':
+          description: Authorized token pair
+  /api/auth/validate:
+    post:
+      operationId: validateToken
+      summary: Validate scoped access token against user and session bindings
+      responses:
+        '200':
+          description: Validation result and role
+  /api/auth/rotate:
+    post:
+      operationId: rotateToken
+      summary: Rotate refresh token and invalidate prior token
+      responses:
+        '200':
+          description: Rotated token pair
+  /api/auth/revoke:
+    post:
+      operationId: revokeToken
+      summary: Revoke an active token by token_id
+      responses:
+        '200':
+          description: Revocation result
+  /api/discord/status:
+    get:
+      operationId: getDiscordStatus
+      summary: Report Discord webhook bridge mode (live or dry-run)
+      responses:
+        '200':
+          description: Discord bridge status
+  /api/discord/turn:
+    post:
+      operationId: executeDiscordTurn
+      summary: Execute metacognitive turn framed for Discord bot context
+      responses:
+        '200':
+          description: Dual-channel response formatted for Discord
+  /api/discord/dispatch:
+    post:
+      operationId: dispatchDiscordWebhook
+      summary: Dispatch redacted turn summary to Discord webhook or return dry-run preview
+      responses:
+        '200':
+          description: Dispatch result or dry-run preview
+  /api/integration/manifest:
+    get:
+      operationId: getIntegrationManifest
+      summary: Canonical combo-repo integration entry manifest with core concept alignment and endpoint index
+      responses:
+        '200':
+          description: Structured integration manifest JSON
+  /api/integration/lex-forensica:
+    get:
+      operationId: getLexForensicaSpec
+      summary: Retrieve the Lex Forensica Axioms local AI LLM format file (json, yaml, or modelfile)
+      parameters:
+        - in: query
+          name: format
+          required: false
+          schema: { type: string, enum: [json, yaml, modelfile], default: json }
+      responses:
+        '200':
+          description: Lex Forensica LLM format specification
+  /api/debug/scanlog:
+    get:
+      operationId: getDebugScanlog
+      summary: Vacuum background layer status and redacted scanlog buffer
+      responses:
+        '200':
+          description: Vacuum pass summary and optional debug scanlog entries
+  /api/debug/scanlog/toggle:
+    post:
+      operationId: toggleDebugScanlog
+      summary: Toggle SCANLOG_DEBUG mode at runtime and optionally trigger a vacuum pass
+      responses:
+        '200':
+          description: Updated debug scanlog state and vacuum result
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: PASETOv4
+  schemas:
+    EmbedRequest:
+      type: object
+      required: [text, model_generation]
+      properties:
+        text: { type: string, minLength: 1 }
+        model_generation: { type: integer, enum: [2, 3], default: 3 }
+    EmbedResponse:
+      type: object
+      required: [dimension, vector]
+      properties:
+        dimension: { type: integer, const: 3072 }
+        vector:
+          type: array
+          items: { type: number, format: float }
+    MetacogTurnRequest:
+      type: object
+      required: [session_id, user_id, utterance, language]
+      properties:
+        session_id: { type: string, format: uuid }
+        user_id: { type: string }
+        utterance: { type: string }
+        language: { type: string, enum: [EN, CZ], default: EN }
+        prosodic_pause_ms: { type: integer, default: 0 }
+    MetacogTurnResponse:
+      type: object
+      required: [channel_1_vocal, channel_2_scratchpad, confidence, suppressed_calls]
+      properties:
+        channel_1_vocal: { type: string, maxLength: 420 }
+        channel_2_scratchpad: { type: object }
+        confidence: { type: number, format: float }
+        requires_human_confirmation: { type: boolean }
+        suppressed_calls:
+          type: array
+          items: { type: string }

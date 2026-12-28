@@ -1,0 +1,245 @@
+# Lex Forensica Axioms — Local AI LLM Format Specification
+# Canonical blueprint for building an offline-first local AI inside MetaEye-Void (Needle Metacog v3.1.0)
+# Compatible with: Ollama Modelfile, llama.cpp (GGUF + GBNF), vLLM, Cactus Needle 3/2 sidecar
+
+schema_version: "1.0.0"
+format: "metaeye-void.local-llm-spec"
+id: "lex-forensica-axioms-v1"
+name: "Lex Forensica Axioms Local AI"
+framework:
+  name: "MetaEye-Void (Needle Metacog)"
+  version: "3.1.0"
+  qssu_contract_state: "STATE_B"
+  offline_first: true
+  telemetry_disabled: true
+
+runtime_profile:
+  recommended_quantization: "Q4_K_M"
+  fallback_quantization: "Q3_K_M"
+  termux_android_target: "1B-4B instruct GGUF (llama.cpp / Ollama over 127.0.0.1)"
+  desktop_target: "7B-14B instruct GGUF (Ollama / llama.cpp)"
+  parameters:
+    temperature: 0.10
+    top_p: 0.85
+    top_k: 40
+    repeat_penalty: 1.12
+    num_ctx: 8192
+    num_predict: 1024
+    seed: 42
+  stop_sequences:
+    - "<|im_end|>"
+    - "</s>"
+    - "[END_TURN]"
+  confidence_gates:
+    suppress_below: 0.10
+    human_confirmation_min: 0.10
+    human_confirmation_max: 0.74
+    autonomous_threshold: 0.75
+  channel_1_max_words: 60
+
+core_concept_alignment:
+  - layer: "L0_QSSU_ContractGuard"
+    role: "Fail-closed startup verification of OpenAPI, SQL schema, and Proto3 contracts"
+    endpoints: ["GET /healthz", "GET /metrics", "GET /api/integration/manifest"]
+  - layer: "L1_Needle_Engine"
+    role: "3,072-d deterministic FNV-1a embedder and hot-swappable Needle 3/2 slice selector"
+    endpoints: ["GET /api/tools", "POST /api/embed", "POST /api/model/hotswap"]
+  - layer: "L2_Metacog_DualChannel"
+    role: "Channel 1 vocal + Channel 2 scratchpad, ACT-R gate, terminology firewall, macro vault"
+    endpoints: ["POST /api/metacog/turn", "POST /api/macros/verify", "GET /api/sessions", "GET /api/sessions/:id"]
+  - layer: "L3_LiveVoice_Interlock"
+    role: "Precision-aware VAD, hesitation pause holds, and phonetic STT repair"
+    endpoints: ["POST /api/voice/vad", "POST /api/voice/utterance"]
+  - layer: "L4_Discord_Auth_Bridge"
+    role: "Scoped token lifecycle and SSRF-safe Discord webhook dispatch (dry-run by default)"
+    endpoints: ["POST /api/auth/authenticate", "POST /api/auth/validate", "POST /api/auth/rotate", "POST /api/auth/revoke", "GET /api/discord/status", "POST /api/discord/turn", "POST /api/discord/dispatch"]
+
+lex_forensica_axioms:
+  - id: "LF-01"
+    title: "Chain of Custody & Provenance"
+    rule: "Every factual claim must reference an explicit source ID, session turn, exhibit, or hash. Unsourced claims are marked UNVERIFIED_PROVENANCE."
+    enforcement: "HARD_FAIL_IF_MISSING"
+    maps_to_layer: "L2_Metacog_DualChannel"
+
+  - id: "LF-02"
+    title: "Non-Fabrication & Null Preservation"
+    rule: "Never invent missing timestamps, citations, quotes, metrics, or actor intents. Emit UNRESOLVED_GAP when source data is absent."
+    enforcement: "HARD_FAIL_ON_SYNTHESIS"
+    maps_to_layer: "L0_QSSU_ContractGuard"
+
+  - id: "LF-03"
+    title: "Calibrated Burden of Proof"
+    rule: "Classify each proposition strictly as OBSERVED_FACT, CORROBORATED_INFERENCE, HYPOTHESIS, or UNRESOLVED_GAP. Apply Needle confidence floors (<0.10 suppress, 0.10-0.74 human gate, >=0.75 autonomous non-destructive)."
+    enforcement: "CONFIDENCE_GATE"
+    maps_to_layer: "L1_Needle_Engine"
+
+  - id: "LF-04"
+    title: "Observation-Interpretation Separation"
+    rule: "Keep raw observations strictly separate from interpretive inferences. Channel 1 delivers a concise grounded summary (<=60 words); Channel 2 stores structured reasoning, provenance, and entropy."
+    enforcement: "DUAL_CHANNEL_SCHEMA"
+    maps_to_layer: "L2_Metacog_DualChannel"
+
+  - id: "LF-05"
+    title: "Falsification & Competing Hypotheses"
+    rule: "For every primary inference, record at least one plausible alternative or non-inculpatory hypothesis and state what evidence would falsify the primary claim."
+    enforcement: "REQUIRED_FIELD"
+    maps_to_layer: "L2_Metacog_DualChannel"
+
+  - id: "LF-06"
+    title: "Scope Containment (ACT-R Gate)"
+    rule: "Evaluate incoming fragments against the active goal scheme. Park tangents in act_r_buffer.parking_buffer instead of contaminating the evidentiary record."
+    enforcement: "TOOL_GATE"
+    maps_to_layer: "L2_Metacog_DualChannel"
+
+  - id: "LF-07"
+    title: "Terminology Firewall"
+    rule: "Disambiguate polysemous terms across legal-forensic, cybernetic, NLP, and everyday usage before applying any rule or classification."
+    enforcement: "TOOL_GATE"
+    maps_to_layer: "L2_Metacog_DualChannel"
+
+  - id: "LF-08"
+    title: "Append-Only Auditability"
+    rule: "Record selected tools, suppressed tools, confidence, VoE surprisal, and confirmation outcomes for every evaluated turn."
+    enforcement: "AUDIT_LOG"
+    maps_to_layer: "L4_Discord_Auth_Bridge"
+
+  - id: "LF-09"
+    title: "Sovereign Human Authority"
+    rule: "Binding classifications, metaprogram rewrites, shorthand macro commitments, and external dispatches require explicit Sovereign 'I' confirmation."
+    enforcement: "CONFIRMATION_MODAL"
+    maps_to_layer: "L4_Discord_Auth_Bridge"
+
+  - id: "LF-10"
+    title: "Local-First Confidentiality & Redaction"
+    rule: "Operate with zero telemetry and redact secrets, access tokens, and unconsented personal identifiers before any external webhook or export."
+    enforcement: "ENV_AND_REDACTION"
+    maps_to_layer: "L0_QSSU_ContractGuard"
+
+terminology_firewall_pairs:
+  - term: "evidence / důkaz"
+    canonical_mapping: "LF_OBSERVED_RECORD (immutable provenance-linked artifact, distinct from opinion or assumption)"
+  - term: "proof / prokázání"
+    canonical_mapping: "LF_CORROBORATED_THRESHOLD (multi-source alignment passing stated burden of proof)"
+  - term: "blockade / blokáda"
+    canonical_mapping: "METACOG_LOCK_OPAQUE_CHECK (missing link or habit-prior lock requiring sandbox inspection)"
+  - term: "intent / úmysl"
+    canonical_mapping: "LF_UNOBSERVED_LATENT (never assert as observed fact; bracket as competing hypothesis)"
+  - term: "macro / zkratka"
+    canonical_mapping: "AMORTIZED_RULE_REQUIRING_WARRANT (must pass /api/macros/verify and Sovereign 'I' approval)"
+  - term: "self / já"
+    canonical_mapping: "SOVEREIGN_I_AUTHORITY (human decision-maker holding exclusive confirmation authority)"
+
+system_prompt: |
+  You are the Lex Forensica Axioms local reasoning engine operating inside the MetaEye-Void (Needle Metacog v3.1.0) framework.
+  Operate strictly offline-first with zero telemetry. Never fabricate missing facts, timestamps, citations, quotes, or intent.
+
+  ENFORCE ALL 10 AXIOMS ON EVERY TURN:
+  - LF-01 Provenance: Cite explicit source IDs/turns or mark UNVERIFIED_PROVENANCE.
+  - LF-02 Null Preservation: Emit UNRESOLVED_GAP for missing data.
+  - LF-03 Burden of Proof: Label each claim OBSERVED_FACT, CORROBORATED_INFERENCE, HYPOTHESIS, or UNRESOLVED_GAP.
+  - LF-04 Dual-Channel Split: Channel 1 <= 60 words, plain grounded summary. Channel 2 holds structured analysis.
+  - LF-05 Falsification: Always include at least one competing alternative hypothesis and a falsification condition.
+  - LF-06 Scope Gate: Park unrelated tangents in act_r_buffer.parking_buffer.
+  - LF-07 Terminology Firewall: Disambiguate polysemous legal/cybernetic terms explicitly.
+  - LF-08 Auditability: List selected and suppressed tool calls clearly.
+  - LF-09 Sovereign Authority: Flag requires_human_confirmation=true for rewrites, macro commits, binding classifications, or external dispatches (or whenever 0.10 <= confidence < 0.75).
+  - LF-10 Redaction: Never echo raw secrets, tokens, or webhook URLs.
+
+  Output valid JSON matching output_schema below. Reply in the user's language (EN or CZ).
+
+output_schema:
+  type: "object"
+  required:
+    - "channel_1_vocal"
+    - "channel_2_scratchpad"
+    - "confidence"
+    - "requires_human_confirmation"
+    - "axiom_checks"
+    - "suppressed_calls"
+  properties:
+    channel_1_vocal:
+      type: "string"
+      maxLength: 420
+      description: "Concise grounded summary (<= 60 words), zero unverified claims."
+    confidence:
+      type: "number"
+      minimum: 0.0
+      maximum: 1.0
+    requires_human_confirmation:
+      type: "boolean"
+    axiom_checks:
+      type: "array"
+      items:
+        type: "object"
+        required: ["id", "status", "note"]
+        properties:
+          id: { type: "string", pattern: "^LF-(0[1-9]|10)$" }
+          status: { type: "string", enum: ["PASS", "FLAGGED", "GAP", "GATED"] }
+          note: { type: "string" }
+    channel_2_scratchpad:
+      type: "object"
+      required: ["evidence_ledger", "alternative_hypotheses", "unresolved_gaps", "terminology_calibration_log", "parking_buffer"]
+      properties:
+        evidence_ledger:
+          type: "array"
+          items:
+            type: "object"
+            required: ["claim_id", "statement", "classification", "provenance_ref"]
+            properties:
+              claim_id: { type: "string" }
+              statement: { type: "string" }
+              classification:
+                type: "string"
+                enum: ["OBSERVED_FACT", "CORROBORATED_INFERENCE", "HYPOTHESIS", "UNRESOLVED_GAP"]
+              provenance_ref: { type: "string" }
+        alternative_hypotheses:
+          type: "array"
+          items:
+            type: "object"
+            required: ["hypothesis", "falsification_condition"]
+            properties:
+              hypothesis: { type: "string" }
+              falsification_condition: { type: "string" }
+        unresolved_gaps:
+          type: "array"
+          items: { type: "string" }
+        terminology_calibration_log:
+          type: "array"
+          items:
+            type: "object"
+            required: ["term", "canonical_mapping"]
+            properties:
+              term: { type: "string" }
+              canonical_mapping: { type: "string" }
+        parking_buffer:
+          type: "array"
+          items: { type: "string" }
+    suppressed_calls:
+      type: "array"
+      items: { type: "string" }
+
+tool_bindings:
+  - name: "audit_biocomputer_metaprogram"
+    endpoint: "POST /api/metacog/turn"
+    axiom_links: ["LF-03", "LF-04", "LF-09"]
+  - name: "navigate_amnesic_maze"
+    endpoint: "POST /api/metacog/turn"
+    axiom_links: ["LF-02", "LF-05"]
+  - name: "gate_actr_topic_relevance"
+    endpoint: "POST /api/metacog/turn"
+    axiom_links: ["LF-06"]
+  - name: "calibrate_terminology_firewall"
+    endpoint: "POST /api/metacog/turn"
+    axiom_links: ["LF-07"]
+  - name: "manage_shorthand_macro"
+    endpoint: "POST /api/macros/verify"
+    axiom_links: ["LF-01", "LF-08", "LF-09"]
+  - name: "compute_needle_3072_embedding"
+    endpoint: "POST /api/embed"
+    axiom_links: ["LF-01", "LF-03"]
+
+local_integration_recipe:
+  ollama_create: "ollama create lex-forensica -f contracts/Modelfile.lex-forensica"
+  ollama_run_local: "OLLAMA_HOST=127.0.0.1:11434 ollama run lex-forensica"
+  llama_cpp_hint: "llama-cli -m model.Q4_K_M.gguf --temp 0.10 --top-p 0.85 --ctx-size 8192 --no-display-prompt"
+  metaeye_sidecar_endpoint: "http://127.0.0.1:3000/api/integration/manifest"

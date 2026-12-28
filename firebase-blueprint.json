@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated user account and sovereignty role profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["SOVEREIGN_I", "CO_EXPLORER", "AUDITOR"] },
+        "expertiseLevel": { "type": "string", "enum": ["NOVICE", "INTERMEDIATE", "EXPERT"] },
+        "discordSnowflake": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "expertiseLevel", "createdAt", "updatedAt"]
+    },
+    "MetacogSession": {
+      "title": "Metacognition Session",
+      "description": "Persistent dual-channel session state and Channel 2 scratchpad.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activeModelGen": { "type": "integer", "enum": [2, 3] },
+        "activeLayers": { "type": "integer", "enum": [2, 4, 8, 16, 20] },
+        "activeLanguage": { "type": "string", "enum": ["EN", "CZ"] },
+        "biocomputerLevel": { "type": "integer" },
+        "activeMode": { "type": "string", "maxLength": 64 },
+        "mazeStage": { "type": "string", "maxLength": 64 },
+        "lockOpacityState": { "type": "string", "maxLength": 64 },
+        "tapInState": { "type": "string", "maxLength": 80 },
+        "precisionGamma": { "type": "number" },
+        "metaDPrime": { "type": "number" },
+        "primaryDPrime": { "type": "number" },
+        "lastChannel1": { "type": "string", "maxLength": 600 },
+        "channel2": { "type": "object" },
+        "turnCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "activeModelGen",
+        "activeLayers",
+        "activeLanguage",
+        "biocomputerLevel",
+        "activeMode",
+        "mazeStage",
+        "lockOpacityState",
+        "tapInState",
+        "precisionGamma",
+        "metaDPrime",
+        "primaryDPrime",
+        "lastChannel1",
+        "channel2",
+        "turnCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "Audit Log Entry",
+      "description": "Immutable record of each evaluated or rejected metacognition turn.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "turnIndex": { "type": "integer" },
+        "utterancePreview": { "type": "string", "maxLength": 240 },
+        "outcome": { "type": "string", "enum": ["EXECUTED", "CONFIRMED", "REJECTED", "SUPPRESSED"] },
+        "selectedTools": { "type": "array" },
+        "suppressedTools": { "type": "array" },
+        "confidence": { "type": "number" },
+        "voeSurprisalNats": { "type": "number" },
+        "metaEfficiencyScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "sessionId",
+        "turnIndex",
+        "utterancePreview",
+        "outcome",
+        "selectedTools",
+        "suppressedTools",
+        "confidence",
+        "voeSurprisalNats",
+        "metaEfficiencyScore",
+        "createdAt"
+      ]
+    },
+    "ShorthandMacro": {
+      "title": "Shorthand Macro",
+      "description": "User-defined metaprogrammatic shorthand macro verified through Sovereign confirmation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "macroTrigger": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "biocomputerLevels": { "type": "string", "maxLength": 80 },
+        "formalExpansion": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "defaultOperator": { "type": "string", "maxLength": 80 },
+        "deepjudgeWarrantScore": { "type": "number" },
+        "warrantVerified": { "type": "boolean" },
+        "staleHabitRiskFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "macroTrigger",
+        "biocomputerLevels",
+        "formalExpansion",
+        "defaultOperator",
+        "deepjudgeWarrantScore",
+        "warrantVerified",
+        "staleHabitRiskFlag",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RefreshTokenRecord": {
+      "title": "Scoped Refresh Token Record",
+      "description": "Hashed scoped API token metadata supporting rotation and revocation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tokenHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "revoked": { "type": "boolean" },
+        "expiresAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tokenHash", "label", "revoked", "expiresAtMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and role metadata scoped strictly to the owning user."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/MetacogSession" },
+      "description": "Persistent dual-channel metacognition sessions owned by a user."
+    },
+    "/sessions/{sessionId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable turn audit trail nested under the owning session."
+    },
+    "/shorthand_macros/{macroId}": {
+      "schema": { "$ref": "#/entities/ShorthandMacro" },
+      "description": "Personal Knowledge Vault of shorthand macros owned by a user."
+    },
+    "/refresh_tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/RefreshTokenRecord" },
+      "description": "Hashed scoped token records owned by a user for rotation and revocation."
+    }
+  }
+}

@@ -1,0 +1,282 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwnerUid(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidToolList(items) {
+      return items is list && items.size() <= 10 && (items.size() == 0 || items[0] is string);
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'expertiseLevel', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'expertiseLevel', 'discordSnowflake', 'createdAt', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && isValidString(data.email, 3, 320)
+        && isValidOptionalString(data, 'displayName', 120)
+        && isValidOptionalString(data, 'discordSnowflake', 32)
+        && data.role in ['SOVEREIGN_I', 'CO_EXPLORER', 'AUDITOR']
+        && data.expertiseLevel in ['NOVICE', 'INTERMEDIATE', 'EXPERT']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: MetacogSession
+    function isValidMetacogSession(data) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'activeModelGen', 'activeLayers', 'activeLanguage',
+          'biocomputerLevel', 'activeMode', 'mazeStage', 'lockOpacityState',
+          'tapInState', 'precisionGamma', 'metaDPrime', 'primaryDPrime',
+          'lastChannel1', 'channel2', 'turnCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'activeModelGen', 'activeLayers', 'activeLanguage',
+          'biocomputerLevel', 'activeMode', 'mazeStage', 'lockOpacityState',
+          'tapInState', 'precisionGamma', 'metaDPrime', 'primaryDPrime',
+          'lastChannel1', 'channel2', 'turnCount', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidString(data.title, 1, 120)
+        && data.activeModelGen in [2, 3]
+        && data.activeLayers in [2, 4, 8, 16, 20]
+        && data.activeLanguage in ['EN', 'CZ']
+        && data.biocomputerLevel is int && data.biocomputerLevel >= 1 && data.biocomputerLevel <= 11
+        && isValidString(data.activeMode, 1, 64)
+        && isValidString(data.mazeStage, 1, 64)
+        && isValidString(data.lockOpacityState, 1, 64)
+        && isValidString(data.tapInState, 1, 80)
+        && (data.precisionGamma is number) && data.precisionGamma >= 0 && data.precisionGamma <= 10
+        && (data.metaDPrime is number) && data.metaDPrime >= -10 && data.metaDPrime <= 10
+        && (data.primaryDPrime is number) && data.primaryDPrime >= -10 && data.primaryDPrime <= 10
+        && isValidString(data.lastChannel1, 0, 600)
+        && data.channel2 is map
+        && data.turnCount is int && data.turnCount >= 0 && data.turnCount <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: AuditLog (immutable append-only)
+    function isValidAuditLog(data, expectedSessionId) {
+      return data.keys().hasAll([
+          'ownerId', 'sessionId', 'turnIndex', 'utterancePreview', 'outcome',
+          'selectedTools', 'suppressedTools', 'confidence', 'voeSurprisalNats',
+          'metaEfficiencyScore', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'sessionId', 'turnIndex', 'utterancePreview', 'outcome',
+          'selectedTools', 'suppressedTools', 'confidence', 'voeSurprisalNats',
+          'metaEfficiencyScore', 'createdAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.sessionId == expectedSessionId
+        && isValidId(data.sessionId)
+        && data.turnIndex is int && data.turnIndex >= 1 && data.turnIndex <= 100000
+        && isValidString(data.utterancePreview, 0, 240)
+        && data.outcome in ['EXECUTED', 'CONFIRMED', 'REJECTED', 'SUPPRESSED']
+        && isValidToolList(data.selectedTools)
+        && isValidToolList(data.suppressedTools)
+        && (data.confidence is number) && data.confidence >= 0 && data.confidence <= 1
+        && (data.voeSurprisalNats is number) && data.voeSurprisalNats >= 0 && data.voeSurprisalNats <= 20
+        && (data.metaEfficiencyScore is number) && data.metaEfficiencyScore >= -20 && data.metaEfficiencyScore <= 20
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: ShorthandMacro
+    function isValidShorthandMacro(data) {
+      return data.keys().hasAll([
+          'ownerId', 'macroTrigger', 'biocomputerLevels', 'formalExpansion',
+          'defaultOperator', 'deepjudgeWarrantScore', 'warrantVerified',
+          'staleHabitRiskFlag', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'macroTrigger', 'biocomputerLevels', 'formalExpansion',
+          'defaultOperator', 'deepjudgeWarrantScore', 'warrantVerified',
+          'staleHabitRiskFlag', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidString(data.macroTrigger, 1, 120)
+        && isValidString(data.biocomputerLevels, 1, 80)
+        && isValidString(data.formalExpansion, 1, 1000)
+        && isValidString(data.defaultOperator, 1, 80)
+        && (data.deepjudgeWarrantScore is number) && data.deepjudgeWarrantScore >= 0 && data.deepjudgeWarrantScore <= 1
+        && data.warrantVerified is bool
+        && data.staleHabitRiskFlag is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: RefreshTokenRecord (stores SHA-256 hash only)
+    function isValidRefreshToken(data) {
+      return data.keys().hasAll([
+          'ownerId', 'tokenHash', 'label', 'revoked', 'expiresAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'tokenHash', 'label', 'revoked', 'expiresAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && isValidString(data.tokenHash, 64, 64)
+        && data.tokenHash.matches('^[a-f0-9]{64}$')
+        && isValidString(data.label, 1, 80)
+        && data.revoked is bool
+        && data.expiresAtMs is int && data.expiresAtMs > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 1. Users (PII strictly isolated to owner)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwnerUid(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserProfile(incoming())
+        && incoming().role == 'CO_EXPLORER'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwnerUid(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'expertiseLevel', 'discordSnowflake', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 2. Sessions
+    match /sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(sessionId)
+        && isValidMetacogSession(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(sessionId)
+        && existing().ownerId == request.auth.uid
+        && isValidMetacogSession(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'activeModelGen', 'activeLayers', 'activeLanguage',
+            'biocomputerLevel', 'activeMode', 'mazeStage', 'lockOpacityState',
+            'tapInState', 'precisionGamma', 'metaDPrime', 'primaryDPrime',
+            'lastChannel1', 'channel2', 'turnCount', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(sessionId) && existing().ownerId == request.auth.uid;
+
+      // 2a. Audit logs subcollection (Master Gate checks parent session owner)
+      match /audit_logs/{logId} {
+        allow get: if isValidId(sessionId) && isValidId(logId) && isSignedIn() && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(sessionId)
+          && isValidId(logId)
+          && isValidAuditLog(incoming(), sessionId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/sessions/$(sessionId))
+          && get(/databases/$(database)/documents/sessions/$(sessionId)).data.ownerId == request.auth.uid;
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+
+    // 3. Shorthand Macros
+    match /shorthand_macros/{macroId} {
+      allow get: if isValidId(macroId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(macroId)
+        && isValidShorthandMacro(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(macroId)
+        && existing().ownerId == request.auth.uid
+        && isValidShorthandMacro(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'macroTrigger', 'biocomputerLevels', 'formalExpansion',
+            'defaultOperator', 'deepjudgeWarrantScore', 'warrantVerified',
+            'staleHabitRiskFlag', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(macroId) && existing().ownerId == request.auth.uid;
+    }
+
+    // 4. Refresh Tokens (hashed metadata only; owner can create, revoke, or rotate)
+    match /refresh_tokens/{tokenId} {
+      allow get: if isValidId(tokenId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(tokenId)
+        && isValidRefreshToken(incoming())
+        && incoming().revoked == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(tokenId)
+        && existing().ownerId == request.auth.uid
+        && existing().revoked == false
+        && isValidRefreshToken(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().tokenHash == existing().tokenHash
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['revoked', 'label', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(tokenId) && existing().ownerId == request.auth.uid;
+    }
+  }
+}
