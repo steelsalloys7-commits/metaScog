@@ -232,7 +232,6 @@ metaeye-void/
 | `NEEDLE_TELEMETRY` | `0` (forced) | Disables telemetry. |
 | `DO_NOT_TRACK` | `1` (forced) | Disables tracking. |
 | `DISCORD_WEBHOOK_URL` | *(unset)* | Optional server-side webhook; stays in **dry-run preview** when unset. Never expose client-side. |
-| `DISCORD_BOT_TOKEN` | *(unset)* | Optional bot token metadata flag (redacted; never echoed). |
 
 ---
 

@@ -5,7 +5,8 @@ export type ModuleId =
   | 'macros'
   | 'embedder'
   | 'discord'
-  | 'integration';
+  | 'integration'
+  | 'guides';
 
 export type SovereignRoleDb = 'SOVEREIGN_I' | 'CO_EXPLORER' | 'AUDITOR';
 export type ExpertiseLevel = 'NOVICE' | 'INTERMEDIATE' | 'EXPERT';
@@ -160,7 +161,6 @@ export interface EngineStatusResponse {
   discord: {
     configured: boolean;
     mode: 'live' | 'dry-run';
-    has_bot_token: boolean;
   };
 }
 

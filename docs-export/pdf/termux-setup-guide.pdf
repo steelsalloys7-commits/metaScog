@@ -1,0 +1,126 @@
+%PDF-1.4
+%%%%%
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5926 >>
+stream
+BT /F2 18 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 777.89 Tm (Termux Setup & Consent Flags) Tj ET
+BT /F1 10 Tf 0.28 0.33 0.41 rg 1 0 0 1 42.00 755.89 Tm (Native Termux and PRoot Ubuntu prerequisites, procedural consent flags, scanlog debug) Tj ET
+BT /F1 10 Tf 0.28 0.33 0.41 rg 1 0 0 1 42.00 742.89 Tm (toggle, and agreements log commands.) Tj ET
+BT /F3 8.5 Tf 0.35 0.40 0.48 rg 1 0 0 1 42.00 729.89 Tm (Target Base URL: http://127.0.0.1:3000 | Generated offline \(pure JS PDF 1.4\)) Tj ET
+q 0.15 0.39 0.92 RG 1.20 w 42.00 721.89 m 553.28 721.89 l S Q
+BT /F2 12.5 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 693.89 Tm (Key Hints & Safeguards) Tj ET
+q 0.84 0.86 0.90 RG 0.60 w 42.00 688.89 m 553.28 688.89 l S Q
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 668.89 Tm (- Always keep the repository under $HOME \(never /sdcard or /storage/*\), because Android) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 656.89 Tm (shared storage is mounted noexec.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 642.89 Tm (- Open http://127.0.0.1:3000 on the phone itself so Chrome grants secure-origin access) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 630.89 Tm (for LiveVoice microphone and Google Sign-In.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 616.89 Tm (- Agreement decisions are stored locally with 0600 permissions at) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 604.89 Tm (.termux-state/agreements.log; non-interactive runs fail closed with exit code 2 unless) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 592.89 Tm (--accept-agreements is passed.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 578.89 Tm (- Overriding HOST to 0.0.0.0 triggers the always-fresh AG-03-LAN warning because) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 566.89 Tm (non-loopback HTTP exposes the local server to LAN devices.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 552.89 Tm (- On older ARMv8.0 CPUs hitting Illegal instruction during vite build, build inside) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 540.89 Tm (proot-distro login ubuntu or copy prebuilt dist/client/.) Tj ET
+BT /F2 12.5 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 511.89 Tm (Command Reference) Tj ET
+q 0.84 0.86 0.90 RG 0.60 w 42.00 506.89 m 553.28 506.89 l S Q
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 486.89 Tm (Native Termux prerequisites) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 450.89 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 470.89 Tm (pkg update && pkg upgrade -y && pkg install -y nodejs-lts git python make clang) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 459.89 Tm (esbuild termux-api) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 438.89 Tm (Install Termux:API companion app for wake lock and notification hooks.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 421.39 Tm (PRoot Ubuntu setup \(ARMv8.0 safe\)) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 385.39 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 405.39 Tm (pkg install -y proot-distro && proot-distro install ubuntu && proot-distro login) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 394.39 Tm (ubuntu) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 373.39 Tm (Recommended if older phone CPUs hit Illegal instruction on native bundlers.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 355.89 Tm (Mark scripts executable) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 319.89 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 339.89 Tm (chmod +x scripts/inline-scan-contracts.mjs scripts/lib/termux-consent.sh) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 328.89 Tm (scripts/termux-bootstrap.sh scripts/termux-start.sh scripts/termux-agreements.sh) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 307.89 Tm (Run inside $HOME/metaeye-void before first launch.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 290.39 Tm (Preview bootstrap without changes) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 265.39 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 274.39 Tm (bash scripts/termux-bootstrap.sh --dry-run) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 253.39 Tm (Shows AG-01, AG-02, ST-00, and inline contract stages read-only.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 235.89 Tm (Interactive bootstrap & build) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 210.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 219.89 Tm (bash scripts/termux-bootstrap.sh) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 198.89 Tm (Runs pre-install scan, npm install, ARM64 checks, Vite build, and tsc server build.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 181.39 Tm (Bootstrap with scanlog debug mode) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 156.39 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 165.39 Tm (bash scripts/termux-bootstrap.sh --debug) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 144.39 Tm (Appends redacted SHA hashes and vacuum stats to .termux-state/scanlog.log \(500-line) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 133.89 Tm (cap\).) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 116.39 Tm (Non-interactive explicit opt-in) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 91.39 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 100.39 Tm (bash scripts/termux-bootstrap.sh --non-interactive --accept-agreements --no-debug) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 79.39 Tm (Without --accept-agreements, non-interactive shells fail closed with exit code 2.) Tj ET
+q 0.85 0.87 0.90 RG 0.5 w 42.00 34.00 m 553.28 34.00 l S Q
+BT /F1 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 42.00 22.00 Tm (MetaEye-Void v3.1.0 | Offline Reference | Termux Setup & Consent Flags) Tj ET
+BT /F3 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 495.28 22.00 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2118 >>
+stream
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 784.89 Tm (Start local loopback server) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 759.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 768.89 Tm (bash scripts/termux-start.sh) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 747.89 Tm (Default HOST=127.0.0.1, PORT=3000; checks AG-03, optional .env key names \(ST-03\), and) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 737.39 Tm (wake lock \(ST-02\).) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 719.89 Tm (Start on alternate port with debug) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 694.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 703.89 Tm (PORT=3030 bash scripts/termux-start.sh --scanlog) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 682.89 Tm (Avoids EADDRINUSE conflicts while enabling /api/debug/scanlog entries.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 665.39 Tm (Inspect or reset agreements log) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 629.39 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 649.39 Tm (bash scripts/termux-agreements.sh) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 638.39 Tm (bash scripts/termux-agreements.sh --reset) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 617.39 Tm (Displays AG-01..AG-03 / ST-00..ST-03 registry and .termux-state/agreements.log.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 599.89 Tm (Manual lightningcss ARM64 workaround) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 574.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 583.89 Tm (npm install --no-save lightningcss-android-arm64) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 562.89 Tm (Fixes missing lightningcss.android-arm64.node on Android Bionic.) Tj ET
+q 0.85 0.87 0.90 RG 0.5 w 42.00 34.00 m 553.28 34.00 l S Q
+BT /F1 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 42.00 22.00 Tm (MetaEye-Void v3.1.0 | Offline Reference | Termux Setup & Consent Flags) Tj ET
+BT /F3 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 495.28 22.00 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000421 00000 n 
+0000000573 00000 n 
+0000006551 00000 n 
+0000006703 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8873
+%%EOF

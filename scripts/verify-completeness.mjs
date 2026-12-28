@@ -36,9 +36,10 @@ function checkDeploymentSanitization() {
   assert.ok(compose.includes('/healthz'), 'docker-compose.yml must include /healthz healthcheck');
 
   const envExample = read('.env.example');
-  for (const key of ['DISCORD_WEBHOOK_URL', 'DISCORD_BOT_TOKEN']) {
-    const match = envExample.match(new RegExp(`^${key}=(.*)$`, 'm'));
-    assert.ok(match && match[1].trim() === '', `.env.example key ${key} must be empty (sanitized)`);
+  const webhookMatch = envExample.match(/^DISCORD_WEBHOOK_URL=(.*)$/m);
+  assert.ok(webhookMatch && webhookMatch[1].trim() === '', '.env.example key DISCORD_WEBHOOK_URL must be empty (sanitized)');
+  for (const rel of ['.env.example', 'docker-compose.yml', 'src/services/discordBridge.ts']) {
+    assert.ok(!read(rel).includes('DISCORD_BOT_TOKEN'), `Obsolete secret DISCORD_BOT_TOKEN found in ${rel}`);
   }
   assert.ok(envExample.includes('SCANLOG_DEBUG=0'), '.env.example must include SCANLOG_DEBUG=0');
   assert.ok(envExample.includes('HOST=127.0.0.1'), '.env.example must include HOST=127.0.0.1');

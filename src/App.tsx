@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   Activity,
   BookOpen,
+  BookText,
   Cpu,
   Layers,
   LogOut,
@@ -66,6 +67,7 @@ import { MacrosPanel } from './components/MacrosPanel.tsx';
 import { EmbedderPanel } from './components/EmbedderPanel.tsx';
 import { DiscordAndAuthPanel } from './components/DiscordAndAuthPanel.tsx';
 import { IntegrationPanel } from './components/IntegrationPanel.tsx';
+import { GuidesPanel } from './components/GuidesPanel.tsx';
 import { SovereignConfirmModal } from './components/SovereignConfirmModal.tsx';
 
 const NAV_ITEMS: Array<{
@@ -81,6 +83,7 @@ const NAV_ITEMS: Array<{
   { id: 'embedder', label: 'Embedder', breadcrumb: 'Embedder & Tool Registry', icon: Cpu },
   { id: 'discord', label: 'Discord & Auth', breadcrumb: 'Discord, Tokens & Audit', icon: Shield },
   { id: 'integration', label: 'Integration', breadcrumb: 'Repo Entry & Lex Forensica', icon: Layers },
+  { id: 'guides', label: 'Guides', breadcrumb: 'Hints & PDF Guides', icon: BookText },
 ];
 
 export function App() {
@@ -988,6 +991,8 @@ export function App() {
           )}
 
           {activeModule === 'integration' && <IntegrationPanel />}
+
+          {activeModule === 'guides' && <GuidesPanel />}
         </main>
       </div>
 

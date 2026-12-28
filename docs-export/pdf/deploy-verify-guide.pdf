@@ -1,0 +1,93 @@
+%PDF-1.4
+%%%%%
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5475 >>
+stream
+BT /F2 18 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 777.89 Tm (Docker, Fly.io & Verification) Tj ET
+BT /F1 10 Tf 0.28 0.33 0.41 rg 1 0 0 1 42.00 755.89 Tm (Non-root container builds, sanitized environment defaults, inline contract checks, and) Tj ET
+BT /F1 10 Tf 0.28 0.33 0.41 rg 1 0 0 1 42.00 742.89 Tm (Step 2 completeness verification.) Tj ET
+BT /F3 8.5 Tf 0.35 0.40 0.48 rg 1 0 0 1 42.00 729.89 Tm (Target Base URL: http://127.0.0.1:3000 | Generated offline \(pure JS PDF 1.4\)) Tj ET
+q 0.15 0.39 0.92 RG 1.20 w 42.00 721.89 m 553.28 721.89 l S Q
+BT /F2 12.5 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 693.89 Tm (Key Hints & Safeguards) Tj ET
+q 0.84 0.86 0.90 RG 0.60 w 42.00 688.89 m 553.28 688.89 l S Q
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 668.89 Tm (- The Docker runtime uses a minimal non-root Node.js 22 Alpine image running plain node) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 656.89 Tm (dist/server/server.js with zero build tools at runtime.) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 642.89 Tm (- Keep .env local and uncommitted; .env.example contains sanitized defaults) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 630.89 Tm (\(HOST=127.0.0.1, SCANLOG_DEBUG=0, empty webhook placeholders\).) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 616.89 Tm (- Run npm run verify:all before deploying to confirm all 5 contracts, zero stale) Tj ET
+BT /F1 9.3 Tf 0.20 0.24 0.31 rg 1 0 0 1 44.00 604.89 Tm (references, zero unfinished stubs, 22 mounted endpoints, and a live smoke check.) Tj ET
+BT /F2 12.5 Tf 0.05 0.08 0.15 rg 1 0 0 1 42.00 575.89 Tm (Command Reference) Tj ET
+q 0.84 0.86 0.90 RG 0.60 w 42.00 570.89 m 553.28 570.89 l S Q
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 550.89 Tm (Standalone inline contracts & vacuum check) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 514.89 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 534.89 Tm (npm run scan:contracts) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 523.89 Tm (node scripts/inline-scan-contracts.mjs --phase=build --debug) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 502.89 Tm (Verifies all 5 contract files, cleans .tmp/.bak files, trims scanlog.log.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 485.39 Tm (Full production build \(inline + client + server\)) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 460.39 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 469.39 Tm (npm run build) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 448.39 Tm (Runs inline-scan-contracts, Vite build \(-> dist/client\), and tsc \(-> dist/server\).) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 430.89 Tm (Step 2 full completeness & smoke check) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 405.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 414.89 Tm (npm run verify:all) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 393.89 Tm (Validates sanitized manifests, zero stubs, 22 mounted endpoints, shell syntax, and live) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 383.39 Tm (server smoke test.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 365.89 Tm (TypeScript & Firestore rules lint) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 340.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 349.89 Tm (npm run lint && npm run lint:rules) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 328.89 Tm (Runs tsc --noEmit and eslint firestore.rules.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 311.39 Tm (Initialize sanitized local .env) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 286.39 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 295.39 Tm (cp .env.example .env) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 274.39 Tm (Never commit .env; omit completely for offline dry-run operation.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 256.89 Tm (Build & start non-root Docker Compose stack) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 231.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 240.89 Tm (docker compose up --build -d && docker compose ps) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 219.89 Tm (Publishes 127.0.0.1:8080, read-only rootfs, 256M cap, and /healthz check.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 202.39 Tm (Check container health & stop cleanly) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 166.39 511.28 32.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 186.39 Tm (docker compose logs --tail=40 metaeye-void) Tj ET
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 175.39 Tm (docker compose down) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 154.39 Tm (Use down without deleting local workspace docs.) Tj ET
+BT /F2 9.2 Tf 0.10 0.14 0.22 rg 1 0 0 1 42.00 136.89 Tm (Deploy to Fly.io using fly.toml) Tj ET
+q 0.95 0.96 0.98 rg 0.83 0.86 0.91 RG 0.5 w 42.00 111.89 511.28 21.00 re B Q
+BT /F3 8 Tf 0.08 0.12 0.20 rg 1 0 0 1 50.00 120.89 Tm (flyctl deploy --config fly.toml) Tj ET
+BT /F1 8.3 Tf 0.35 0.40 0.48 rg 1 0 0 1 44.00 99.89 Tm (Uses PORT=8080, HOST=0.0.0.0, SCANLOG_DEBUG=0, HTTPS redirect, and /healthz check.) Tj ET
+q 0.85 0.87 0.90 RG 0.5 w 42.00 34.00 m 553.28 34.00 l S Q
+BT /F1 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 42.00 22.00 Tm (MetaEye-Void v3.1.0 | Offline Reference | Docker, Fly.io & Verification) Tj ET
+BT /F3 8 Tf 0.40 0.45 0.52 rg 1 0 0 1 495.28 22.00 Tm (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000415 00000 n 
+0000000567 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6094
+%%EOF

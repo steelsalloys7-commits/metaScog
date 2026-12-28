@@ -19,7 +19,6 @@ services:
       - NEEDLE_TELEMETRY=0
       - DO_NOT_TRACK=1
       - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
-      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN:-}
     ports:
       - "127.0.0.1:8080:8080"
     healthcheck:

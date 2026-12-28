@@ -15,7 +15,8 @@
     "start:dev": "tsx server.ts",
     "lint": "tsc --noEmit",
     "lint:rules": "eslint firestore.rules",
-    "verify:all": "node scripts/verify-completeness.mjs"
+    "verify:all": "node scripts/verify-completeness.mjs",
+    "export:docs": "tsx scripts/export-commands-docs.ts"
   },
   "dependencies": {
     "express": "^4.21.2",

@@ -52,10 +52,8 @@ export function validateDiscordWebhookUrl(rawUrl: string): URL {
 export function getDiscordStatus(): {
   configured: boolean;
   mode: 'live' | 'dry-run';
-  has_bot_token: boolean;
 } {
   const webhookUrl = (process.env.DISCORD_WEBHOOK_URL ?? '').trim();
-  const hasBotToken = (process.env.DISCORD_BOT_TOKEN ?? '').trim().length > 0;
   let validWebhook = false;
   if (webhookUrl) {
     try {
@@ -68,7 +66,6 @@ export function getDiscordStatus(): {
   return {
     configured: validWebhook,
     mode: validWebhook ? 'live' : 'dry-run',
-    has_bot_token: hasBotToken,
   };
 }
 
